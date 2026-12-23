@@ -1,0 +1,15 @@
+{
+	"apiVersion": 2,
+	"name": "create-block/gutenberg-slick-gallery",
+	"title": "Gutenberg Slick Gallery",
+	"category": "media",
+	"icon": "slides",
+	"description": "Galery Carousel using Slick library",
+	"textdomain": "gutenberg-slick-gallery",
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./build/index.js",
+	"editorStyle": "file:./build/index.css",
+	"style": "file:./build/style-index.css"
+}

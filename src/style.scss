@@ -1,0 +1,38 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+$slick-font-path: "~slick-carousel/slick/fonts/";
+$slick-loader-path: "~slick-carousel/slick/";
+
+@import "~slick-carousel/slick/slick", "~slick-carousel/slick/slick-theme";
+
+.wp-block-create-block-gutenberg-slick-gallery {
+	border: solid 1px;
+	color: #fff;
+	padding: 2px;
+}
+
+.custom-slick-carousel {
+	position: relative;
+	left: 50%;
+	width: 100vw;
+	max-width: none !important;
+	margin: 0;
+	transform: translateX(-50%);
+
+	.slick-list {
+		margin-bottom: 0;
+	}
+
+	.slick-slide {
+		margin: 0 2px;
+	}
+
+	.slick-dots {
+		display: none !important;
+	}
+
+}
