@@ -29,6 +29,6 @@
 		"slick-carousel": "^1.8.1"
 	},
 	"devDependencies": {
-		"@wordpress/scripts": "^13.0.3"
+		"@wordpress/scripts": "^38.0.1"
 	}
 }
