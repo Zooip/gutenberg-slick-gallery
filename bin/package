@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Builds dist/gutenberg-slick-gallery.zip from build/ as it is on disk: run
+# `npm run build` first. With a tag (v0.1.5), also checks that the plugin header,
+# readme.txt and package.json all carry that version.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+slug=gutenberg-slick-gallery
+php_version=$(sed -n 's/^ \* Version: *//p' "$slug.php")
+readme_version=$(sed -n 's/^Stable tag: *//p' readme.txt)
+npm_version=$(node -p 'require("./package.json").version')
+
+if [ "$php_version" != "$readme_version" ] || [ "$php_version" != "$npm_version" ]; then
+	echo "Versions disagree: $slug.php=$php_version readme.txt=$readme_version package.json=$npm_version" >&2
+	exit 1
+fi
+if [ $# -gt 0 ] && [ "$1" != "v$php_version" ]; then
+	echo "Tag $1 does not match version $php_version" >&2
+	exit 1
+fi
+for f in build/index.asset.php build/front.asset.php build/index.js build/front.js; do
+	[ -f "$f" ] || { echo "Missing $f: run npm run build" >&2; exit 1; }
+done
+
+rm -rf dist
+mkdir -p "dist/$slug"
+cp -r block.json build lib readme.txt "$slug.php" "dist/$slug/"
+find "dist/$slug/build" -name '*.map' -delete
+(cd dist && zip -qr "$slug.zip" "$slug")
+rm -rf "dist/$slug"
+echo "dist/$slug.zip ($php_version)"

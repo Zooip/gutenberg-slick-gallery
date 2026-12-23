@@ -1,0 +1,37 @@
+# On a v* tag, builds gutenberg-slick-gallery.zip and attaches it to a GitHub
+# release. Plugin Update Checker, in the plugin, reads the latest release: the
+# sites see the update within 12 hours.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # webpack 4 (wp-scripts 13) uses MD4, which OpenSSL 3 disables by default.
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+      - run: bin/package "$GITHUB_REF_NAME"
+      - name: Release notes from readme.txt
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="= $version =" '$0 == v { on = 1; next } on && /^= / { exit } on' readme.txt > notes.md
+          [ -s notes.md ] || { echo "::error::No changelog for $version in readme.txt"; exit 1; }
+      - run: gh release create "$GITHUB_REF_NAME" dist/gutenberg-slick-gallery.zip --title "$GITHUB_REF_NAME" --notes-file notes.md --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

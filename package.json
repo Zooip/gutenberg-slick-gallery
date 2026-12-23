@@ -1,6 +1,6 @@
 {
 	"name": "gutenberg-slick-gallery",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"description": "Example block written with ESNext standard and JSX support – build step required.",
 	"author": "The WordPress Contributors",
 	"license": "GPL-2.0-or-later",

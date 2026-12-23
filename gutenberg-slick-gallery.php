@@ -2,14 +2,39 @@
 /**
  * Plugin Name:     Gutenberg Slick Gallery
  * Description:     Galery Carousel using Slick library
- * Version:         0.1.4
+ * Version:         0.1.5
+ * Requires at least: 5.8
+ * Requires PHP:    7.4
  * Author:          Zooip
+ * Update URI:      https://github.com/Zooip/gutenberg-slick-gallery
  * License:         GPL-2.0-or-later
  * License URI:     https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:     gutenberg-slick-gallery
  *
  * @package         create-block
  */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Updates come from the GitHub releases of this repository: the release workflow
+ * attaches gutenberg-slick-gallery.zip to each v* tag. The header Update URI keeps
+ * WordPress.org from offering a plugin with the same slug in its place.
+ *
+ * Disabled when WP_ENVIRONMENT_TYPE is "local": there the plugin folder is a Git
+ * working copy, and an update would replace it with the release.
+ */
+if ( 'local' !== wp_get_environment_type() ) {
+	require __DIR__ . '/lib/plugin-update-checker/plugin-update-checker.php';
+
+	$gutenberg_slick_gallery_updates = YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
+		'https://github.com/Zooip/gutenberg-slick-gallery/',
+		__FILE__,
+		'gutenberg-slick-gallery'
+	);
+	$gutenberg_slick_gallery_updates->getVcsApi()->enableReleaseAssets( '/^gutenberg-slick-gallery\.zip$/' );
+	unset( $gutenberg_slick_gallery_updates );
+}
 
 /**
  * Registers all block assets so that they can be enqueued through the block editor

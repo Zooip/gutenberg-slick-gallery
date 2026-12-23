@@ -1,51 +1,33 @@
 === Gutenberg Slick Gallery ===
-Contributors:      The WordPress Contributors
-Tags:              block
-Requires at least: 5.6.0
-Tested up to:      5.6.0
-Stable tag:        0.1.4
-Requires PHP:      7.0.0
+Contributors:      Zooip
+Tags:              block, gallery, carousel, slick
+Requires at least: 5.8
+Tested up to:      7.2
+Stable tag:        0.1.5
+Requires PHP:      7.4
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Example block written with ESNext standard and JSX support – build step required.
+Gallery carousel block for the block editor, built on the Slick library.
 
 == Description ==
 
-This is the long description. No limit, and you can use Markdown (as well as in the following sections).
-
-For backwards compatibility, if this section is missing, the full length of the short description will be used, and
-Markdown parsed.
+Adds a "Gutenberg Slick Gallery" block: pick images from the media library, reorder them, and show them as a Slick carousel. Height, transition speed, autoplay and autoplay speed are set per block.
 
 == Installation ==
 
-This section describes how to install the plugin and get it working.
+1. Download gutenberg-slick-gallery.zip from the latest release: https://github.com/Zooip/gutenberg-slick-gallery/releases/latest
+2. In WordPress, go to Plugins > Add New > Upload Plugin, and upload the zip.
+3. Activate the plugin.
 
-e.g.
-
-1. Upload the plugin files to the `/wp-content/plugins/gutenberg-slick-gallery` directory, or install the plugin through the WordPress plugins screen directly.
-1. Activate the plugin through the 'Plugins' screen in WordPress
-
-
-== Frequently Asked Questions ==
-
-= A question that someone might have =
-
-An answer to that question.
-
-= What about foo bar? =
-
-Answer to foo bar dilemma.
-
-== Screenshots ==
-
-1. This screen shot description corresponds to screenshot-1.(png|jpg|jpeg|gif). Note that the screenshot is taken from
-the /assets directory or the directory that contains the stable readme.txt (tags or trunk). Screenshots in the /assets
-directory take precedence. For example, `/assets/screenshot-1.png` would win over `/tags/4.3/screenshot-1.png`
-(or jpg, jpeg, gif).
-2. This is the second screen shot
+Later versions appear in Dashboard > Updates, like any other plugin. Auto-updates can be enabled from the Plugins screen.
 
 == Changelog ==
+
+= 0.1.5 =
+* Updates now come from the GitHub releases of Zooip/gutenberg-slick-gallery, through Plugin Update Checker 6.0 (disabled when WP_ENVIRONMENT_TYPE is "local").
+* Add the Update URI header, so WordPress.org never offers another plugin with the same slug.
+* Build: minimist 1.2.8 (CVE-2021-44906, build tooling only).
 
 = 0.1.4 =
 * Security: only read autoplay, autoplaySpeed and speed from the block's data attributes, and ignore data-slick (XSS through Slick's HTML options).
@@ -63,9 +45,3 @@ directory take precedence. For example, `/assets/screenshot-1.png` would win ove
 
 = 0.1.0 =
 * Release
-
-== Arbitrary section ==
-
-You may provide arbitrary sections, in the same format as the ones above. This may be of use for extremely complicated
-plugins where more information needs to be conveyed that doesn't fit into the categories of "description" or
-"installation." Arbitrary sections will be shown below the built-in sections outlined above.

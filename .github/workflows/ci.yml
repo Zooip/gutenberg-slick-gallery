@@ -1,0 +1,37 @@
+# Rebuilds the plugin and fails if build/ differs from what is committed: the
+# local WordPress runs the committed build/, the release zip runs the rebuilt one.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # webpack 4 (wp-scripts 13) uses MD4, which OpenSSL 3 disables by default.
+      - run: npm run build
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+      - name: build/ is up to date
+        run: |
+          if [ -n "$(git status --porcelain -- build)" ]; then
+            git status --short -- build
+            echo "::error::build/ differs from a fresh npm run build: rebuild and commit it."
+            exit 1
+          fi
+      - run: php -l gutenberg-slick-gallery.php
+      - run: bin/package

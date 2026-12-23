@@ -1,0 +1,24 @@
+# Une PR par semaine et par écosystème pour les versions mineures et correctives (groupe
+# minor-and-patch) ; chaque version majeure arrive seule dans sa PR. Les correctifs de
+# sécurité restent des PR seules (le groupe ne s'applique qu'aux mises à jour de version).
+# Une PR npm qui change le build échoue en CI : reconstruire build/ et le committer.
+#   github-actions  actions des workflows
+#   npm             outils de build et bibliothèques du bloc
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
