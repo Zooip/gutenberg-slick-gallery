@@ -24,8 +24,8 @@
 		"@wordpress/i18n": "^3.18.0",
 		"array-move": "^3.0.1",
 		"jquery": "3.5.1",
-		"lodash": "^4.17.20",
-		"react-slick": "^0.28.0",
+		"lodash": "^4.18.1",
+		"react-slick": "^0.31.0",
 		"slick-carousel": "^1.8.1"
 	},
 	"devDependencies": {
